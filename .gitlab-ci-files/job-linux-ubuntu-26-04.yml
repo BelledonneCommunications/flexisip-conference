@@ -32,12 +32,14 @@ job-ubuntu-26-04-ninja-gcc:
   extends:
     - .job-ninja-gcc
     - .ubuntu-26-04-image
+    - .rules-manual
 
 
 job-ubuntu-26-04-ninja-clang:
   extends:
     - .job-ninja-clang
     - .ubuntu-26-04-image
+    - .rules-dev
     - .tester-artifacts
   variables:
     # TODO: Remove "-DENABLE_UNIT_TESTS_NGHTTP2ASIO=OFF" when nghttp2_asio dependency has been removed.

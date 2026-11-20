@@ -32,6 +32,7 @@ job-debian13-ninja-gcc:
   extends:
     - .job-ninja-gcc
     - .debian13-image
+    - .rules-manual
   variables:
     CMAKE_OPTIONS: ${DEBIAN13_CMAKE_OPTIONS}
 
@@ -40,6 +41,7 @@ job-debian13-ninja-clang:
   extends:
     - .job-ninja-clang
     - .debian13-image
+    - .rules-dev
     - .tester-artifacts
   variables:
     CMAKE_OPTIONS: ${DEBIAN13_CMAKE_OPTIONS} -DENABLE_UNIT_TESTS=ON -DENABLE_COVERAGE=ON

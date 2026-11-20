@@ -31,12 +31,14 @@ job-rocky8-ninja-gcc:
   extends:
     - .job-ninja-gcc
     - .rocky8-image-variables
+    - .rules-manual
 
 
 job-rocky8-ninja-clang:
   extends:
     - .job-ninja-clang
     - .rocky8-image-variables
+    - .rules-manual
     - .tester-artifacts
   variables:
     # -DCMAKE_PREFIX_PATH=/usr/local: Unit tests require libnghttp2_asio, which has been build and intalled into /usr/local
@@ -50,6 +52,7 @@ job-rocky8-unit-test:
   extends:
     - .unit-test
     - .rocky8-image-variables
+    - .rules-manual
   needs:
     - job-rocky8-ninja-clang
 
