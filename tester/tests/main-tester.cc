@@ -21,10 +21,6 @@
 #include <sys/wait.h>
 
 #include "bctoolbox/tester.h"
-#include "lib/nlohmann-json-3-11-2/json.hpp"
-
-#include "bc-utils.hh"
-#include "cli-helper.hh"
 #include "flexisip/logmanager.hh"
 #include "main/flexisip-conference.hh"
 #include "test-patterns/test.hh"
@@ -78,16 +74,6 @@ private:
 	pid_t mPid;
 	bool mIsTerminated{};
 };
-
-nlohmann::json deserialize(const string& json) {
-	try {
-		return nlohmann::json::parse(json);
-	} catch (const std::exception& exception) {
-		bc_assert(__FILE__, __LINE__, false, json.c_str());
-		BC_HARD_FAIL(exception.what());
-		return {};
-	}
-}
 
 /**
  * Test the main function of flexisip-conference server
