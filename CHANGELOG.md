@@ -31,7 +31,10 @@ Group changes to describe their impact on the project, as follows:
   from external SIP domains. This was caused by an optimization issue.
 
 ## [1.0.3] - Hotfix
-- **SDK version:** 5.5.39
+- **SDK version:** 5.5.43
+
+### [Fixed]
+- Frequent crashes happening when the 200Ok NOTIFY response comes in after a chatroom is deleted.
 
 ## [1.0.2] - 2026-10-29
 - **SDK version:** 5.5.23
