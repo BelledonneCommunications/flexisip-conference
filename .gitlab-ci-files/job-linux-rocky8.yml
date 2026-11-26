@@ -32,17 +32,15 @@ job-rocky8-ninja-gcc:
     - .job-ninja-gcc
     - .rocky8-image-variables
     - .rules-manual
-
+    - .tester-artifacts
+  variables:
+    CMAKE_OPTIONS: ${ROCKY8_CMAKE_OPTIONS_UNIT_TESTS}
 
 job-rocky8-ninja-clang:
   extends:
     - .job-ninja-clang
     - .rocky8-image-variables
     - .rules-manual
-    - .tester-artifacts
-  variables:
-    # -DCMAKE_PREFIX_PATH=/usr/local: Unit tests require libnghttp2_asio, which has been build and intalled into /usr/local
-    CMAKE_OPTIONS: ${ROCKY8_CMAKE_OPTIONS_UNIT_TESTS}
 
 #################################################
 # UNIT TESTS
@@ -54,7 +52,7 @@ job-rocky8-unit-test:
     - .rocky8-image-variables
     - .rules-manual
   needs:
-    - job-rocky8-ninja-clang
+    - job-rocky8-ninja-gcc
 
 #################################################
 # RPM
@@ -71,7 +69,7 @@ job-rocky8-rpm:
     - job: job-rocky8-unit-test
       optional: true
       artifacts: false
-    - job: job-rocky8-ninja-clang
+    - job: job-rocky8-ninja-gcc
       optional: true
       artifacts: false
 

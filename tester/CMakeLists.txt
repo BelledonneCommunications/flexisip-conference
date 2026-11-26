@@ -34,7 +34,7 @@ set(FLEXISIP_ROOT_DIR "${CMAKE_SOURCE_DIR}")
 set(FLEXISIP_BIN_DIR "${CMAKE_BINARY_DIR}")
 set(flexisip_conference_tester_DATA_SRCDIR "${CMAKE_CURRENT_SOURCE_DIR}")
 
-find_program(REDIS_SERVER_EXEC NAMES redis-server REQUIRED)
+find_program(REDIS_SERVER_EXEC NAMES valkey-server redis-server REQUIRED)
 
 add_subdirectory(utils)
 add_subdirectory(tests)

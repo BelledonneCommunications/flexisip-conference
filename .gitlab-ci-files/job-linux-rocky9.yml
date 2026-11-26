@@ -33,15 +33,13 @@ job-rocky9-ninja-gcc:
     - .rocky9-image-variables
     - .rules-manual
 
-
 job-rocky9-ninja-clang:
   extends:
     - .job-ninja-clang
     - .rocky9-image-variables
-    - .rules-dev
+    - .rules-manual
     - .tester-artifacts
   variables:
-    # -DCMAKE_PREFIX_PATH=/usr/local: Unit tests require libnghttp2_asio, which has been build and installed into /usr/local
     CMAKE_OPTIONS: ${ROCKY9_CMAKE_OPTIONS_UNIT_TESTS}
 
 #################################################
@@ -54,28 +52,6 @@ job-rocky9-unit-test:
     - .rocky9-image-variables
   needs:
     - job-rocky9-ninja-clang
-
-#################################################
-# XWiki reference documentation
-#################################################
-
-job-rocky9-xwiki-doc-deploy:
-  stage: deploy 🚀
-  tags: [ "docker-flat" ]
-  extends:
-    - .rules-deploy  # ⚠ See `rules.yml`
-    - .rocky9-image-variables
-    - .linux-enable-gcc-toolset
-  dependencies: []
-  script:
-    - prefix=/opt/belledonne-communications/flexisip-conference
-    - builddir=wikiBuild
-    - sudo mkdir -p $prefix
-    - sudo chown bc:bc $prefix
-    - mkdir $builddir
-    - cmake -S . -B $builddir -G Ninja -DCMAKE_INSTALL_PREFIX=$prefix -DCMAKE_PREFIX_PATH=$prefix $DEFAULT_CMAKE_OPTIONS $CMAKE_OPTIONS
-    - cmake --build $builddir
-    - /usr/bin/python3 flexisip/doc/xw.py --flexisip-binary $builddir/bin/flexisip-conference -H $XWIKI_HOSTNAME -u $XWIKI_USERNAME -p $XWIKI_PASSWORD --wiki-directory "/Flexisip/Conference server/Configuration reference guide"
 
 #################################################
 # RPM
