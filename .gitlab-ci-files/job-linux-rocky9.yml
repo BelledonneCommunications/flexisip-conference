@@ -105,10 +105,7 @@ job-rocky9-rpm-check-package:
   variables:
     GIT_STRATEGY: none
   script:
-    - yum -y install epel-release
-    - yum -y --nogpgcheck localinstall ./build/*.rpm
-    - !reference [.script-check-features, script]
-    - !reference [.script-check-permissions, script]
+    - !reference [".job-rpm-check-package", "script"]
 
 job-rocky9-rpm-deploy:
   extends:

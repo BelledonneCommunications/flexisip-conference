@@ -152,6 +152,13 @@ job-check-ccache-remote:
     when: always
     expire_in: 1 week
 
+.job-rpm-check-package:
+  script:
+    - dnf -y install epel-release
+    - dnf -y --nogpgcheck localinstall ./build/*.rpm
+    - !reference [.script-check-features, script]
+    - !reference [.script-check-permissions, script]
+
 #################################################
 # DEB
 #################################################
@@ -175,6 +182,13 @@ job-check-ccache-remote:
       - build/*.ddeb
     when: always
     expire_in: 1 week
+
+.job-deb-check-package:
+  script:
+    - apt update
+    - apt install -y ./build/*.deb
+    - !reference [.script-check-features, script]
+    - !reference [.script-check-permissions, script]
 
 #################################################
 # DEPLOY

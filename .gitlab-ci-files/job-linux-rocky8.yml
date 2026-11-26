@@ -88,7 +88,7 @@ job-rocky8-rpm-check-package:
     GIT_STRATEGY: none
   script:
     - yum -y install findutils
-    - !reference [job-rocky9-rpm-check-package, script]
+    - !reference [".job-rpm-check-package", "script"]
 
 job-rocky8-rpm-deploy:
   extends:
