@@ -49,6 +49,10 @@ workflow:
       if [ "$SDK_NIGHTLY" == "1" ]; then
         git -C linphone-sdk/ checkout "$SDK_BRANCH" && git -C linphone-sdk/ submodule update --recursive --init
       fi
+    - |
+      if [ "$FLEXISIP_NIGHTLY" == "1" ]; then
+        git -C flexisip/ checkout "$FLEXISIP_BRANCH" && git -C flexisip/ submodule update --recursive --init
+      fi
 
 before_script:
   - !reference [ ".todo_before_script", "before_script" ]
