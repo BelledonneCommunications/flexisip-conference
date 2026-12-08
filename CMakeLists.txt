@@ -185,6 +185,10 @@ include("cmake/Flexisip.cmake")
 
 if(ENABLE_SANITIZERS)
 	set(MORE_SANITIZERS_FLAG "-fsanitize=undefined" "-fno-sanitize-recover=undefined")
+	if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS "15")
+		# Prevent UBSan false positives with GNU toolchain 14 on Rocky 8
+		list(APPEND MORE_SANITIZERS_FLAG "-fno-sanitize=vptr")
+	endif()
 	add_compile_options(${MORE_SANITIZERS_FLAG})
 	add_link_options(${MORE_SANITIZERS_FLAG})
 endif()
