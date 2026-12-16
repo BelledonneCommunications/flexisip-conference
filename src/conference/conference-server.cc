@@ -70,6 +70,8 @@ void ConferenceServer::_init() {
 	// Linphone-sdk configuration.
 	auto configLinphone = Factory::get()->createConfig("");
 	configLinphone->setString("sip", "bind_address", bindAddress);
+	const auto enableNetworkStateMonitoring = config->get<ConfigBoolean>("enable-network-state-monitoring")->read();
+	configLinphone->setBool("sip", "auto_net_state_mon", enableNetworkStateMonitoring);
 	configLinphone->setBool("misc", "conference_server_enabled", true);
 	configLinphone->setBool("misc", "enable_one_to_one_chat_room", true);
 	configLinphone->setBool("misc", "empty_chat_room_deletion",
@@ -482,6 +484,12 @@ auto& defineConfig = ConfigManager::defaultInit().emplace_back([](GenericStruct&
 	        "transport",
 	        "Unique SIP URI on which the server is listening.",
 	        "sip:127.0.0.1:6064;transport=tcp",
+	    },
+	    {
+	        Boolean,
+	        "enable-network-state-monitoring",
+	        "Enables the server to be notified of network state changes (addition or removal of network interfaces).",
+	        "true",
 	    },
 	    {
 	        StringList,
