@@ -31,7 +31,7 @@ Group changes to describe their impact on the project, as follows:
 - Reduced excessive shutdown times when the server uses external registration subscriptions for chatroom participants
   from external SIP domains. This was caused by an optimization issue.
 
-## [1.0.3] - Hotfix
+## [1.0.3] - 2026-12-21
 - **SDK version:** 5.5.43
 
 ### [Fixed]
