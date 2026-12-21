@@ -14,7 +14,7 @@ Group changes to describe their impact on the project, as follows:
 | Security       | To invite users to upgrade in case of vulnerabilities                       |
 | Known Issues   | Issues whose fix has not been tested and cannot be included in this release |
 
-## [1.0.3] - Hotfix
+## [1.0.3] - 2026-12-21
 - **SDK version:** 5.5.43
 
 ### [Fixed]
