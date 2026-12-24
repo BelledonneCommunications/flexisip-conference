@@ -245,15 +245,12 @@ std::shared_ptr<linphone::Core> ConferenceServer::createCore() {
 
 	core->setConferenceAvailabilityBeforeStart(
 	    config->get<ConfigDuration<seconds>>("conferences-availability-before-start")->readAndCast().count());
-
 	core->setConferenceExpirePeriod(
 	    config->get<ConfigDuration<seconds>>("conferences-expiry-time")->readAndCast().count());
-
 	core->setMaxParticipantsPerChatroom(config->get<ConfigInt>("max-participants-per-chatroom")->read());
-
 	core->enableChatRoomAddressUnification(config->get<ConfigBoolean>("chatroom-address-unification")->read());
-
 	core->enableUpdateDbAtStartup(config->get<ConfigBoolean>("database-migration-on-startup")->read());
+	core->enableConferenceInviteNewDevices(config->get<ConfigBoolean>("conference-invite-new-devices")->read());
 
 	const auto handledChatroomCategory = config->get<ConfigString>("handled-chatroom-category");
 	core->setChatRoomsHandlingSet(getChatRoomsHandlingSet(handledChatroomCategory));
@@ -796,6 +793,19 @@ auto& defineConfig = ConfigManager::defaultInit().emplace_back([](GenericStruct&
 	        "'focus' -> Handle only chatrooms whose address matches 'conference-focus-uris'.\n"
 	        "'legacy-and-focus' -> Handle 'legacy' and 'focus' chatrooms.",
 	        "all",
+	    },
+	    {
+	        Boolean,
+	        "conference-invite-new-devices",
+	        "Determines how the server invites participant devices to chatrooms.\n"
+	        "This parameter only applies to chatrooms: it has no effect on audio/video conferences.\n"
+	        "If enabled, the server will automatically send a SIP INVITE to any participant device that is scheduled "
+	        "for joining a chatroom\n"
+	        "If disabled, the server won't initiate any session towards new participant devices. It is up to the "
+	        "participant devices to join the chatroom by themselves. Participant devices can retrieve the list of "
+	        "chatrooms they are part of from a backup server.\n"
+	        "Note: using this (disabled) mode drastically reduces startup duration of the server.",
+	        "true",
 	    },
 
 	    // Deprecated parameters
