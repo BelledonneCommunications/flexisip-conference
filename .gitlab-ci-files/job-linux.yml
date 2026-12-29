@@ -201,8 +201,6 @@ job-check-ccache-remote:
   tags: [ "docker-deploy-flat" ]
   extends: .rules-deploy  # ⚠ See `rules.yml`
   variables:
-    # Do not clone, only use artifacts (TODO 'none' doesn't clean, we are using 'fetch' until we find a way)
-    GIT_STRATEGY: fetch
     # Aim for a specific commit to avoid unintentional changes since the script is shared with other projects
     DEPLOY_SCRIPT: 'wget -qO- --header="PRIVATE-TOKEN: ${TOOLS_REPOSITORY_TOKEN}" https://gitlab.linphone.org/api/v4/projects/368/repository/files/deploy_packages.sh/raw?ref=58a7c34c'
   before_script:
@@ -271,8 +269,6 @@ job-check-ccache-remote:
   tags: [ "docker-test-flexisip-flat" ]
   extends: .rules-dev  # ⚠ See `rules.yml`
   variables:
-    # Do not clone, only use artifacts (TODO 'none' doesn't clean, we are using 'fetch' until we find a way)
-    GIT_STRATEGY: fetch
     LSAN_SUPPRESSIONS_FILE_PATH: "./sanitizer_ignore.txt"
     LOG_FILE_PATTERN: flexisip_unit_tests
     LOGS_DIR: ${CI_PROJECT_DIR}/logs
